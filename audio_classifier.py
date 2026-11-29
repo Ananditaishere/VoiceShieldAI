@@ -1,4 +1,4 @@
-"""
+﻿"""
 Simple Voice Clone Classifier
 =============================
 Extracts understandable acoustic features from speech audio (.wav)
@@ -91,7 +91,7 @@ class SimpleVoiceClassifier:
         if hf_energy > 0.38:
             clone_score += 0.45   # strong vocoder HF signature
         elif hf_energy > 0.28:
-            clone_score += 0.25   # moderate — could be real or cloned
+            clone_score += 0.35   # moderate — could be real or cloned
         elif hf_energy > 0.18:
             clone_score += 0.08   # mild — probably real mic noise
 
@@ -104,8 +104,8 @@ class SimpleVoiceClassifier:
             clone_score += 0.05   # normal upper range for real speech
 
         # Spectral centroid — real speech centers below 2800 Hz
-        if spectral_centroid > 3200:
-            clone_score += 0.20
+        if spectral_centroid > 3000:
+            clone_score += 0.30
         elif spectral_centroid > 2800:
             clone_score += 0.08
 
@@ -128,3 +128,4 @@ class SimpleVoiceClassifier:
             "high_freq_ratio": round(float(hf_energy), 3),
             "duration_sec": round(len(y) / sr, 2),
         }
+
