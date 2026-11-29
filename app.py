@@ -138,9 +138,13 @@ div[data-testid="stTextInput"] input {
     border-radius: 10px !important;
 }
 div[data-testid="stAudioInput"] > div {
-    background: rgba(239, 234, 228, 0.80) !important;
-    border: 1px solid rgba(223, 215, 209, 0.80) !important;
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(223, 215, 209, 0.90) !important;
     border-radius: 12px !important;
+}
+div[data-testid="stAudioInput"] button, div[data-testid="stAudioInput"] svg {
+    color: #2E2625 !important;
+    fill: #2E2625 !important;
 }
 
 /* ── Verdict banners ── */
@@ -306,4 +310,5 @@ st.markdown("""
     VoiceShield &middot; Acoustic Verification &amp; Agentic Analysis
 </div>
 """, unsafe_allow_html=True)
+
 
