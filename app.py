@@ -208,6 +208,34 @@ div[data-testid="stExpander"] {
     padding-top: 1.2rem;
     border-top: 1px solid rgba(223, 215, 209, 0.60);
 }
+/* ── Force light glass look on File Uploader & Audio Recorder even in dark mode ── */
+section[data-testid="stFileUploaderDropzone"] {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border: 1px dashed rgba(185, 139, 138, 0.75) !important;
+    border-radius: 12px !important;
+    color: #2E2625 !important;
+}
+section[data-testid="stFileUploaderDropzone"] * {
+    color: #2E2625 !important;
+}
+section[data-testid="stFileUploaderDropzone"] button {
+    background: rgba(243, 232, 231, 0.90) !important;
+    border: 1px solid rgba(185, 139, 138, 0.50) !important;
+    color: #966766 !important;
+}
+div[data-testid="stAudioInput"] > div,
+div[data-testid="stAudioInput"] > div > div {
+    background: rgba(255, 255, 255, 0.75) !important;
+    color: #2E2625 !important;
+}
+div[data-testid="stAudioInput"] span,
+div[data-testid="stAudioInput"] p {
+    color: #2E2625 !important;
+    background: transparent !important;
+}
+div.editorial-hero div.editorial-title {
+    color: #B98B8A !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -310,5 +338,6 @@ st.markdown("""
     VoiceShield &middot; Acoustic Verification &amp; Agentic Analysis
 </div>
 """, unsafe_allow_html=True)
+
 
 
