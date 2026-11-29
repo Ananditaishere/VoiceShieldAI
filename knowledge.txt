@@ -1,0 +1,23 @@
+Voice Cloning & Neural Vocoders:
+Voice cloning attacks use text-to-speech (TTS) models and neural vocoders (such as HiFi-GAN, WaveNet, and MelGAN) to convert acoustic spectrograms into realistic human-sounding audio waveforms. These tools allow attackers to mimic an authorized speaker's pitch, timbre, and cadence.
+
+Acoustic Detection Features:
+Anti-spoofing systems detect cloned voices by analyzing acoustic features including Mel-Frequency Cepstral Coefficients (MFCC), spectral centroid (the center of mass of the frequency spectrum), spectral bandwidth, zero-crossing rate (how often the audio signal crosses zero amplitude), and pitch stability.
+
+Synthetic Speech Artifacts:
+Neural vocoders introduce microscopic acoustic artifacts that distinguish them from authentic human speech. These include unnatural phase discontinuities, smoothed formant transitions, periodic high-frequency noise, and rigid pitch variation caused by algorithmic waveform reconstruction.
+
+Dual-Stage Authentication:
+Modern voice security systems decouple anti-spoofing detection from speaker identity verification. Stage 1 tests whether the voice is real human speech or synthetic. Only if the speech is confirmed genuine does Stage 2 verify the speaker identity using voice biometric embeddings.
+
+Risk-Based Response Policies:
+Security systems classify incoming audio into risk tiers: Low Risk (genuine speech, allow normal access), Medium Risk (suspicious, trigger step-up multi-factor authentication), High Risk (likely synthetic, hold authentication and alert security), and Critical Risk (confirmed attack, immediate rejection and logging).
+
+Retrieval-Augmented Generation (RAG) in Audio Defense:
+RAG enhances language models by retrieving relevant forensic facts from an indexed document database before generating an answer. This prevents hallucinations and ensures explanations of voice attacks are grounded in verified scientific facts.
+
+ReAct Agent Architecture:
+The ReAct framework combines Reasoning and Acting. An autonomous AI agent evaluates an incident through iterative Thought (analyzing the situation), Action (calling tools like risk calculators or document search), and Observation (reading tool results) before reaching a final decision.
+
+Safety Guardrails & Prompt Injection:
+Responsible AI systems employ input filters to catch adversarial prompt injection attempts (such as 'ignore previous instructions') before they reach the language model, preventing attackers from bypassing security controls.
