@@ -36,23 +36,23 @@ class SimpleVoiceClassifier:
         if y.ndim > 1:
             y = np.mean(y, axis=1)
 
-        # Normalize amplitude
-        max_val = np.max(np.abs(y))
-        if max_val > 0:
-            y = y / max_val
-
-        # 1. Check for silence
-        rms = float(np.sqrt(np.mean(y**2)))
-        if rms < 0.008:
+        # 1. Check for silence BEFORE normalization (otherwise quiet mic static gets amplified to 1.0)
+        raw_rms = float(np.sqrt(np.mean(y**2)))
+        max_val = float(np.max(np.abs(y)))
+        if raw_rms < 0.015 or max_val < 0.03:
             return {
                 "label": "SILENCE",
                 "is_clone": False,
                 "confidence": 0.0,
-                "rms_energy": round(rms, 4),
+                "rms_energy": round(raw_rms, 4),
                 "zcr": 0.0,
                 "hf_ratio": 0.0,
-                "message": "Microphone silence or very low audio volume.",
+                "message": "No voice detected. Please speak clearly into the microphone.",
             }
+
+        # Normalize amplitude after confirming actual speech energy exists
+        y = y / max_val
+        rms = raw_rms
 
         # 2. Zero-Crossing Rate (ZCR)
         zcr = float(np.mean(np.abs(np.diff(np.sign(y)))) / 2)

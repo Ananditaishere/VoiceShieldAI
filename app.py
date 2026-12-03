@@ -296,7 +296,7 @@ if audio_bytes:
         st.markdown('<div class="section-label">02 · Verification Result</div>', unsafe_allow_html=True)
 
         if result["label"] == "SILENCE":
-            st.warning("No speech detected. Please speak closer to the microphone.")
+            st.warning("No voice detected. Please speak clearly into the microphone.")
         else:
             if result["is_clone"]:
                 st.markdown(f"""
