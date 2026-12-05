@@ -236,6 +236,65 @@ div[data-testid="stAudioInput"] p {
 div.editorial-hero div.editorial-title {
     color: #B98B8A !important;
 }
+
+/* ── Complete Dark-Mode Override (keep all text & cards readable in Dark Mode) ── */
+:root, .stApp {
+    color-scheme: light !important;
+    --text-color: #2E2625 !important;
+    --background-color: #F5F1EC !important;
+    --secondary-background-color: rgba(255, 252, 249, 0.85) !important;
+}
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+section[data-testid="stMain"] {
+    background-color: #F5F1EC !important;
+    color: #2E2625 !important;
+}
+.stApp strong, .stApp b, .stApp em, .stApp li, .stApp a, .stApp small,
+[data-testid="stMarkdownContainer"] *,
+[data-testid="stCaptionContainer"] *,
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricDelta"] *,
+div[data-testid="stRadio"] label,
+div[data-testid="stRadio"] label * {
+    color: #2E2625 !important;
+}
+.stApp code {
+    background: rgba(243, 232, 231, 0.92) !important;
+    color: #3D2322 !important;
+    padding: 0.1rem 0.35rem !important;
+    border-radius: 5px !important;
+}
+div[data-testid="stExpander"],
+div[data-testid="stExpander"] details,
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] > details > summary,
+div[data-testid="stExpanderDetails"] {
+    background: rgba(255, 255, 255, 0.72) !important;
+    color: #2E2625 !important;
+    border-radius: 12px !important;
+}
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] svg {
+    color: #2E2625 !important;
+    fill: #2E2625 !important;
+}
+div[data-testid="stAlert"] {
+    background: rgba(255, 248, 235, 0.92) !important;
+    color: #2E2625 !important;
+    border-radius: 10px !important;
+}
+div[data-testid="stAlert"] * {
+    color: #2E2625 !important;
+}
+div[data-testid="stFileUploaderFile"],
+div[data-testid="stFileUploaderFile"] * {
+    background: rgba(255, 255, 255, 0.80) !important;
+    color: #2E2625 !important;
+}
+.stButton > button, .stButton > button * {
+    color: #FFFFFF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
