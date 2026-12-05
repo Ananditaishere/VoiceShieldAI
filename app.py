@@ -295,6 +295,39 @@ div[data-testid="stFileUploaderFile"] * {
 .stButton > button, .stButton > button * {
     color: #FFFFFF !important;
 }
+
+/* ── Fix Confusion Matrix stMetricDelta dark-green pills & Uploaded File dark pill ── */
+div[data-testid="stMetricDelta"],
+div[data-testid="stMetricDelta"] > div {
+    background: rgba(235, 240, 236, 0.95) !important;
+    background-color: rgba(235, 240, 236, 0.95) !important;
+    color: #29382B !important;
+    border-radius: 6px !important;
+    padding: 0.15rem 0.45rem !important;
+}
+div[data-testid="stMetricDelta"] svg {
+    fill: #29382B !important;
+    color: #29382B !important;
+}
+div[data-testid="stFileUploader"] div[data-testid="stFileUploaderFile"],
+div[data-testid="stFileUploader"] div[data-testid="stFileUploaderFile"] > div,
+div[data-testid="stFileUploader"] div[data-testid="stFileUploaderFileData"],
+div[data-testid="stFileUploader"] div[data-testid="stFileUploaderFileName"],
+div[data-testid="stFileUploader"] li,
+div[data-testid="stFileUploader"] li > div {
+    background: rgba(243, 232, 231, 0.95) !important;
+    background-color: rgba(243, 232, 231, 0.95) !important;
+    color: #2E2625 !important;
+    border-radius: 10px !important;
+}
+div[data-testid="stFileUploader"] div[data-testid="stFileUploaderFile"] *,
+div[data-testid="stFileUploader"] small {
+    color: #2E2625 !important;
+}
+div[data-testid="stFileUploader"] button svg {
+    fill: #2E2625 !important;
+    color: #2E2625 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
