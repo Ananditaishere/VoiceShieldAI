@@ -55,19 +55,15 @@ class SimpleReActAgent:
             "observation": step2_obs
         })
 
-        # Step 3: Final Autonomous Synthesis
-        if clone_prob >= 50.0:
-            final_answer = (
-                f"**Security Verdict: CLONED / SYNTHETIC VOICE**\n\n"
-                f"Acoustic analysis shows {clone_prob}% synthetic likelihood with elevated high-frequency "
-                f"artifacts typical of neural vocoders. Policy: {step2_obs}"
-            )
-        else:
-            final_answer = (
-                f"**Security Verdict: GENUINE HUMAN VOICE**\n\n"
-                f"Acoustic analysis shows only {clone_prob}% synthetic likelihood. The speech exhibits "
-                f"natural vocal patterns with no signs of voice cloning. Policy: {step2_obs}"
-            )
+        # Step 3: Final Autonomous Synthesis using LLM (Ollama, with offline fallback)
+        verdict_prompt = (
+            f"You are a voice security analyst. Based on the RAG context and acoustic score, write a concise 2-sentence verdict.\n"
+            f"Synthetic Probability: {clone_prob}%\n"
+            f"Policy: {step2_obs}\n"
+            f"RAG Context: {step1_observation}\n"
+            f"Verdict:"
+        )
+        final_answer = self.llm.generate(verdict_prompt, temperature=0.3)
 
         steps.append({
             "step": 3,

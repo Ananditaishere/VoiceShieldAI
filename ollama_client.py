@@ -68,6 +68,27 @@ class OllamaClient:
 
     def _fallback_generate(self, prompt: str) -> str:
         p_low = prompt.lower()
+        m = re.search(r"synthetic probability:\s*([0-9.]+)%", p_low)
+        if m:
+            prob = float(m.group(1))
+            if prob >= 75.0:
+                policy = f"Risk Tier: CRITICAL ({prob}%). Action: Immediate Biometric Authentication Hold."
+            elif prob >= 50.0:
+                policy = f"Risk Tier: HIGH ({prob}%). Action: Require Multi-Factor Verification."
+            else:
+                policy = f"Risk Tier: LOW ({prob}%). Action: Normal Access Granted."
+
+            if prob >= 50.0:
+                return (
+                    f"**Security Verdict: CLONED / SYNTHETIC VOICE**\n\n"
+                    f"Acoustic analysis shows {prob}% synthetic likelihood with spectral patterns "
+                    f"consistent with neural vocoder synthesis. Policy: {policy}"
+                )
+            return (
+                f"**Security Verdict: GENUINE HUMAN VOICE**\n\n"
+                f"Acoustic analysis shows only {prob}% synthetic likelihood. The speech exhibits "
+                f"natural vocal patterns with no signs of voice cloning. Policy: {policy}"
+            )
         if "step by step" in p_low or "chain-of-thought" in p_low:
             return (
                 "**Step-by-Step Reasoning (Chain-of-Thought):**\n"
