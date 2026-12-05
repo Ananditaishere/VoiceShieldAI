@@ -80,6 +80,18 @@ class SimpleVoiceClassifier:
         arith_mean = np.mean(fft_vals) + 1e-9
         spectral_flatness = float(log_mean / arith_mean)  # 0=tonal, 1=noise-like
 
+        # Frame-level ZCR variability across active speech frames (20ms windows)
+        # Natural speech varies sharply between vowels and consonants; neural voice conversion over-smooths transitions.
+        hop = max(1, int(sr * 0.02))
+        frames = [y[i:i + hop] for i in range(0, len(y) - hop, hop)]
+        zcr_std = 0.1
+        if len(frames) >= 5:
+            frame_rms = np.array([np.sqrt(np.mean(fr**2)) for fr in frames])
+            active = [fr for fr, r in zip(frames, frame_rms) if r > 0.15 * np.mean(frame_rms)]
+            if len(active) >= 5:
+                frame_zcr = np.array([np.mean(np.abs(np.diff(np.sign(fr)))) / 2 for fr in active])
+                zcr_std = float(np.std(frame_zcr))
+
         # 4. Classification Decision
         # Human voice recorded via browser mic:
         #   ZCR ~ 0.08–0.14, HF(>5kHz) ~ 0.15–0.28, centroid ~ 1500–2500 Hz
@@ -112,6 +124,10 @@ class SimpleVoiceClassifier:
         # Spectral flatness — vocoders sound noisier
         if spectral_flatness > 0.25:
             clone_score += 0.10
+
+        # Over-smoothed neural voice conversion signature (low ZCR variation + tonal smoothing)
+        if sr >= 16000 and zcr_std < 0.070 and spectral_flatness < 0.15:
+            clone_score += 0.55
 
         # Bound probability between 5% and 95%
         clone_prob = min(0.95, max(0.05, clone_score))
